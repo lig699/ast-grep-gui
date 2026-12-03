@@ -2,15 +2,29 @@
 rust = "stable"
 bun = "latest"
 
-# This runs the whole app
+# Someone cloning your repo runs: mise install && mise r setup
+[tasks.setup]
+description = "Install all frontend and Rust dependencies for a fresh clone"
+run = """
+set -e
+bun install
+(cd src-tauri && cargo check)
+"""
+
+# This runs the whole desktop app (Svelte + Rust)
 [tasks.app-dev]
 run = "bun run tauri dev"
 description = "Start the Tauri development window"
 
-# This runs the web front-end for faster iteration
+# This runs ONLY the web front-end in a browser (Rust invoke() won't work here)
 [tasks.web-dev]
 run = "bun vite dev"
-description = "Start the Tauri development window"
+description = "Start only the Vite web frontend (no Rust backend)"
+
+# Fast check for Rust compiler errors without launching the window
+[tasks.rust-check]
+run = "cd src-tauri && cargo check"
+description = "Check Rust backend for compiler errors"
 
 [tasks.build]
 run = "bun run tauri build"
