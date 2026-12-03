@@ -1,0 +1,11 @@
+[tools]
+rust = "stable"
+bun = "latest"
+
+[tasks.dev]
+run = "bun run tauri dev"
+description = "Start the Tauri development window"
+
+[tasks.build]
+run = "npm run tauri build"
+description = "Compile the production desktop binary"
