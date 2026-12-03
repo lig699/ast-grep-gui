@@ -2,10 +2,16 @@
 rust = "stable"
 bun = "latest"
 
-[tasks.dev]
+# This runs the whole app
+[tasks.app-dev]
 run = "bun run tauri dev"
 description = "Start the Tauri development window"
 
+# This runs the web front-end for faster iteration
+[tasks.web-dev]
+run = "bun vite dev"
+description = "Start the Tauri development window"
+
 [tasks.build]
-run = "npm run tauri build"
+run = "bun run tauri build"
 description = "Compile the production desktop binary"
