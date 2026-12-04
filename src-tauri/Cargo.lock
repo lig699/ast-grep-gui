@@ -60,6 +60,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "ast-grep-gui"
+version = "0.1.0"
+dependencies = [
+ "ast-grep-core",
+ "ast-grep-language",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-opener",
+]
+
+[[package]]
 name = "ast-grep-language"
 version = "0.51.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3502,19 +3515,6 @@ dependencies = [
  "webview2-com",
  "window-vibrancy",
  "windows",
-]
-
-[[package]]
-name = "tauri-app"
-version = "0.1.0"
-dependencies = [
- "ast-grep-core",
- "ast-grep-language",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-opener",
 ]
 
 [[package]]
